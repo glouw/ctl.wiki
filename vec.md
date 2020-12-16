@@ -1,5 +1,3 @@
-# <vec.h>
-
 ```
 #include <vec.h>
 ```
