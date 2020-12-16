@@ -15,6 +15,17 @@ typedef struct A
 }
 A;
 
+typedef struct I
+{
+    void (*step)(struct I*);
+    T* ref;
+    T* begin;
+    T* end;
+    T* next;
+    int done;
+}
+I;
+
 static inline int 
 JOIN(A, empty)(A*)
 
