@@ -57,7 +57,7 @@ Note that `foreach`, (a variadic macro) is used to loop through the contents of 
 
 ## Example 2: Storing and Sorting the Magnitude of 3D Points
 
-3D Game engines often require an array of contiguous elements to be sent to the graphics card. Assuming a simplified engine taking only 3D positions of physical entities relative to the player, a graphics card can be used more efficiently by taking advantage of the Z-Buffer and rendering the closest entities first: 
+3D game engines often require an array of contiguous elements to be sent to the graphics card. Assuming a simplified engine taking only 3D positions of physical entities relative to the player, a graphics card can be used more efficiently by taking advantage of the z-buffer and rendering the closest entities first: 
 
 ```
 #include <stdio.h>
