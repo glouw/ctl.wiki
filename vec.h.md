@@ -105,7 +105,7 @@ JOIN(A, find)(A* self, T key, int _equal(T*, T*))
 
 ## Example 1: Storing, Sorting, and Summing Random Integers
 
-Basic built-in types, like `int`, `unsigned`, `double`, `float`, and `char`, require a `#define P` per-processor directive to signal that the `vec` requires no additional per-element cleanup when freed. The P stands for Plain Old Data (POD).
+Basic built-in types, like `int`, `unsigned`, `double`, `float`, and `char`, require a `#define P` pre-processor directive to signal that the `vec` requires no additional per-element cleanup when freed. The P stands for Plain Old Data (POD).
 
 ```
 #include <stdio.h>
