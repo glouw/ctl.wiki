@@ -4,6 +4,105 @@
 
 The CTL `vec`, analogous to the STL `std::vector`, is a container specializing in cache coherency. A `vec` may be used in place of C arrays, C variable length arrays, and `malloc` / `realloc` pairs that manage dynamic growable arrays.
 
+```
+typedef struct A
+{
+    T* value;
+    void (*free)(T*);
+    T (*copy)(T*);
+    size_t size;
+    size_t capacity;
+}
+A;
+
+static inline int 
+JOIN(A, empty)(A*)
+
+static inline T*
+JOIN(A, at)(A* self, size_t index)
+
+static inline T*
+JOIN(A, front)(A* self)
+
+static inline T*
+JOIN(A, back)(A* self)
+
+static inline T*
+JOIN(A, begin)(A* self)
+
+static inline T*
+JOIN(A, end)(A* self)
+
+static inline void
+JOIN(A, set)(A* self, size_t index, T value)
+
+static inline void
+JOIN(A, pop_back)(A* self)
+
+static inline void
+JOIN(A, wipe)(A* self, size_t n)
+
+static inline void
+JOIN(A, clear)(A* self);
+
+static inline void
+JOIN(A, free)(A* self)
+
+static inline void
+JOIN(A, fit)(A* self, size_t capacity)
+
+static inline void
+JOIN(A, reserve)(A* self, const size_t capacity)
+
+static inline void
+JOIN(A, push_back)(A* self, T value)
+
+static inline void
+JOIN(A, resize)(A* self, size_t size, T value)
+
+static inline void
+JOIN(A, assign)(A* self, size_t size, T value)
+
+static inline void
+JOIN(A, shrink_to_fit)(A* self)
+
+static inline T*
+JOIN(A, data)(A* self)
+
+static inline void
+JOIN(A, insert)(A* self, size_t index, T value)
+
+static inline void
+JOIN(A, erase)(A* self, size_t index)
+
+static inline void
+JOIN(A, sort)(A* self, int _compare(T*, T*))
+
+static inline A
+JOIN(A, copy)(A* self)
+
+static inline void
+JOIN(A, swap)(A* self, A* other)
+
+static inline void
+JOIN(I, step)(I* self)
+
+static inline I
+JOIN(I, range)(T* begin, T* end)
+
+static inline I
+JOIN(I, each)(A* a)
+
+static inline size_t
+JOIN(A, remove_if)(A* self, int (*_match)(T*))
+
+static inline int
+JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
+
+static inline T*
+JOIN(A, find)(A* self, T key, int _equal(T*, T*))
+```
+
 ## Example 1: Storing, Sorting, and Summing Random Integers
 
 Basic built-in types, like `int`, `unsigned`, `double`, `float`, and `char`, require a `#define P` per-processor directive to signal that the `vec` requires no additional per-element cleanup when freed. The P stands for Plain Old Data (POD).
@@ -210,7 +309,7 @@ ctl/vec.h:51:22: note: in expansion of macro ‘T’
    51 |     self.free = JOIN(T, free);
 ```
 
-And finally, the contents of image, `data` and `size` are a pointer-size pair, which conveniently can be replaced with `vec`:
+Finally, the contents of image (`data` and `size`) are a pointer-size pair, which conveniently can be replaced with another `vec`:
 
 ```
 #include <stdint.h>
