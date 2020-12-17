@@ -137,6 +137,8 @@ JOIN(A, find)(A* self, T key, int _equal(T*, T*))
 Similar to Example 1 of the `vec` tutorial, occurrences of `vec` have been swapped for `lst`. The same structure holds, except that
 per element access is not possible.
 
+Like the `vec` example, `#define P` indicates no further freeing is required per `lst` element.
+
 ```
 #include <stdio.h>
 
@@ -225,3 +227,5 @@ int main(void)
     lst_entity_free(&a);
 }
 ```
+
+`#define P` is once again required since `lst` elements do not require freeing when `lst_entity_free` is called.
