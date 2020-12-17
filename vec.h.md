@@ -2,7 +2,7 @@
 #include <vec.h>
 ```
 
-The CTL `vec`, analogous to the STL `std::vector`, is a container specializing in cache coherency. A `vec` may be used in place of C arrays, C variable length arrays, and `malloc` / `realloc` pairs that manage dynamic growable arrays. Pointer validity within a `vec` is not guaranteed; but is guaranteed with the [<lst.h> template](https://github.com/glouw/ctl/wiki/lst.h).
+The CTL `vec`, analogous to the STL `std::vector`, is a container specializing in contiguous storage and fast cache access. A `vec` may be used in place of C arrays, C variable length arrays, and `malloc` / `realloc` pairs that manage dynamic growable arrays. Pointer validity within a `vec` is not guaranteed; but is guaranteed with the [<lst.h> template](https://github.com/glouw/ctl/wiki/lst.h).
 
 ```
 typedef struct A
