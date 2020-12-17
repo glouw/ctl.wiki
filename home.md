@@ -2,5 +2,5 @@ Welcome to the C Template Library (CTL) wiki - here you will find common example
 
 In chronological reading order, the wiki may be read in the following order:
 
-1. vec.h
-2. lst.h
+1. [vec](https://github.com/glouw/ctl/wiki/vec.h)
+2. [lst](https://github.com/glouw/ctl/wiki/lst.h)
