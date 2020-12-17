@@ -1,10 +1,10 @@
-```
+```C
 #include <vec.h>
 ```
 
 The CTL `vec`, analogous to the STL `std::vector`, is a container specializing in contiguous storage and fast cache access. A `vec` may be used in place of arrays, variable length arrays, and `malloc` / `realloc` pairs that manage dynamic growable arrays. Pointer validity within a `vec` is not guaranteed; but is guaranteed with the [<lst.h> template](https://github.com/glouw/ctl/wiki/lst.h).
 
-```
+```C
 typedef struct A
 {
     T* value;
@@ -27,95 +27,95 @@ typedef struct I
 I;
 
 static inline A
-JOIN(A, init)(void)
+JOIN(A, init)(void);
 
 static inline int 
-JOIN(A, empty)(A*)
+JOIN(A, empty)(A*);
 
 static inline T*
-JOIN(A, at)(A* self, size_t index)
+JOIN(A, at)(A* self, size_t index);
 
 static inline T*
-JOIN(A, front)(A* self)
+JOIN(A, front)(A* self);
 
 static inline T*
-JOIN(A, back)(A* self)
+JOIN(A, back)(A* self);
 
 static inline T*
-JOIN(A, begin)(A* self)
+JOIN(A, begin)(A* self);
 
 static inline T*
-JOIN(A, end)(A* self)
+JOIN(A, end)(A* self);
 
 static inline void
-JOIN(A, set)(A* self, size_t index, T value)
+JOIN(A, set)(A* self, size_t index, T value);
 
 static inline void
-JOIN(A, pop_back)(A* self)
+JOIN(A, pop_back)(A* self);
 
 static inline void
 JOIN(A, clear)(A* self);
 
 static inline void
-JOIN(A, free)(A* self)
+JOIN(A, free)(A* self);
 
 static inline void
-JOIN(A, reserve)(A* self, const size_t capacity)
+JOIN(A, reserve)(A* self, const size_t capacity);
 
 static inline void
-JOIN(A, push_back)(A* self, T value)
+JOIN(A, push_back)(A* self, T value);
 
 static inline void
-JOIN(A, resize)(A* self, size_t size, T value)
+JOIN(A, resize)(A* self, size_t size, T value);
 
 static inline void
-JOIN(A, assign)(A* self, size_t size, T value)
+JOIN(A, assign)(A* self, size_t size, T value);
 
 static inline void
-JOIN(A, shrink_to_fit)(A* self)
+JOIN(A, shrink_to_fit)(A* self);
 
 static inline T*
-JOIN(A, data)(A* self)
+JOIN(A, data)(A* self);
 
 static inline void
-JOIN(A, insert)(A* self, size_t index, T value)
+JOIN(A, insert)(A* self, size_t index, T value);
 
 static inline void
-JOIN(A, erase)(A* self, size_t index)
+JOIN(A, erase)(A* self, size_t index);
 
 static inline void
-JOIN(A, sort)(A* self, int _compare(T*, T*))
+JOIN(A, sort)(A* self, int _compare(T*, T*));
 
 static inline A
-JOIN(A, copy)(A* self)
+JOIN(A, copy)(A* self);
 
 static inline void
-JOIN(A, swap)(A* self, A* other)
+JOIN(A, swap)(A* self, A* other);
 
 static inline void
-JOIN(I, step)(I* self)
+JOIN(I, step)(I* self);
 
 static inline I
-JOIN(I, range)(T* begin, T* end)
+JOIN(I, range)(T* begin, T* end);
 
 static inline I
-JOIN(I, each)(A* a)
+JOIN(I, each)(A* a);
 
 static inline size_t
-JOIN(A, remove_if)(A* self, int (*_match)(T*))
+JOIN(A, remove_if)(A* self, int (*_match)(T*));
 
 static inline int
-JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
+JOIN(A, equal)(A* self, A* other, int _equal(T*, T*));
 
 static inline T*
-JOIN(A, find)(A* self, T key, int _equal(T*, T*))
+JOIN(A, find)(A* self, T key, int _equal(T*, T*));
 ```
 
 ## Example 1: Storing, Sorting, and Summing Random Integers
 
 Basic built-in types, like `int`, `unsigned`, `double`, `float`, and `char`, require a `#define P` pre-processor directive to signal that the `vec` requires no additional per-element cleanup when freed. The P stands for Plain Old Data (POD).
 
-```
+```C
 #include <stdio.h>
 
 #define P
@@ -145,13 +145,13 @@ int main(void)
 }
 ``` 
 
-```
+```C
 gcc main.c -I ctl
 ```
 
 Note that `foreach`, (a variadic macro) is used to loop through the contents of the `vec`. While slower than conventional `for` loops, iteration via `foreach` allows swapping the `vec` container with a `deq` or a `lst`. While container swapping is out of this tutorial's scope, faster vector iteration can be accomplished with a `for` loop: 
 
-```
+```C
     for(size_t i = 0; i < a.size; i++)
     {
         printf("%2d: %4d\n", index, a.value[i]);
@@ -164,7 +164,7 @@ Note that `foreach`, (a variadic macro) is used to loop through the contents of 
 
 3D game engines often require an array of contiguous elements to be sent to the graphics card. Assuming a simplified engine taking only 3D positions of physical entities relative to the player, a graphics card can be used more efficiently by taking advantage of the z-buffer and rendering the closest entities first: 
 
-```
+```C
 #include <stdio.h>
 #include <math.h>
 
@@ -203,7 +203,7 @@ int main(void)
 }
 ```
 
-```
+```C
 gcc main.c -lm -I ctl
 ```
 
@@ -213,7 +213,7 @@ Once again `#define P` is included to signal that no further cleanup is required
 
 More complicated types in ownership of pointers acquired via `malloc` require `_free` and `_copy` declarations for that type. For instance, one may be in ownership of several images (stored as array of unsigned bytes, uint8_t, allocated originally with `malloc`) - so many images, in fact, that the quickest method of temporarily collecting the images into one cohesive unit for further processing would be to store said images into a `vec`:
 
-```
+```C
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -282,7 +282,7 @@ gcc -fsanitize=address -fsanitize=undefined main.c -I ctl
 
 Leveraging gcc's warning system, by forgetting to declare `image_free`, or `image_copy`, the compiler will error out, and list the missing declaration in a human readable way:
 
-```
+```Shell
 In file included from ctl/vec.h:5,
                  from main.c:13:
 ctl/vec.h: In function ‘vec_image_init’:
@@ -319,7 +319,7 @@ ctl/vec.h:51:22: note: in expansion of macro ‘T’
 
 As an improvement, the contents of image (`data` and `size`) are a pointer-size pair, which conveniently can be replaced with another `vec`:
 
-```
+```C
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -384,7 +384,7 @@ gcc main.c -I ctl
 
 And finally, if no other fields need to be added to `image`, the resulting container can collapse into the STL analogous of `std::vector<std::vector<uint8_t>>`.
 
-```
+```C
 #include <stdint.h>
 #include <stdlib.h>
 
