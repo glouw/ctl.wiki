@@ -166,7 +166,7 @@ int main(void)
     lst_int_free(&a);
 }
 ```
-Example 2: Storing and Sorting 2D Game Entities
+## Example 2: Storing and Sorting 2D Game Entities
 
 Game engines specializing in large scale medieval combat benefit from using a `lst` when batch operations are consistently modifying elements in the middle of the list. For example, "dead" entities can be removed from the `lst` with a single `foreach` statement, where each removal is an O(1) operation:
 
