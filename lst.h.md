@@ -2,7 +2,7 @@
 #include <lst.h>
 ```
 
-The CTL `lst`, analogous to the STL `std::list`, is a container specializing in element pointer validity. A `lst` may be used in place of a `vec` when _all_ elements are consistently accessed and modified in batch operations (eg. with `foreach`) or when operations are consistently being performed on either the head or tail. While slower to iterate than the [<vec.h> template](https://github.com/glouw/ctl/wiki/vec.h), pointers to list element remain valid as the list both grows in size, and when the list is sorted.
+The CTL `lst`, analogous to the STL `std::list`, is a container specializing in element pointer validity. A `lst` may be used in place of a `vec` when _all_ elements are consistently accessed and modified in batch operations (eg. with `foreach`) or on the head and tail. While slower to iterate than the [<vec.h> template](https://github.com/glouw/ctl/wiki/vec.h), pointers to list element remain valid as the list both grows in size, and when the list is sorted.
 
 ```C
 typedef struct B
