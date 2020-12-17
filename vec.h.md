@@ -26,6 +26,9 @@ typedef struct I
 }
 I;
 
+static inline A
+JOIN(A, init)(void)
+
 static inline int 
 JOIN(A, empty)(A*)
 
