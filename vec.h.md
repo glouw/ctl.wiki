@@ -139,7 +139,7 @@ int main(void)
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
-    )   
+    )
     printf("%d\n", sum);
     vec_int_free(&a);
 }
