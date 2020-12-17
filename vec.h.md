@@ -317,7 +317,7 @@ ctl/vec.h:51:22: note: in expansion of macro ‘T’
    51 |     self.free = JOIN(T, free);
 ```
 
-Finally, the contents of image (`data` and `size`) are a pointer-size pair, which conveniently can be replaced with another `vec`:
+As an improvement, the contents of image (`data` and `size`) are a pointer-size pair, which conveniently can be replaced with another `vec`:
 
 ```
 #include <stdint.h>
@@ -378,3 +378,41 @@ image image_copy(image* self)
     return copy;
 }
 ```
+```
+gcc main.c -I ctl
+```
+
+And finally, if no other fields need to be added to `image`, the resulting container can collapse into the STL analogous of `std::vector<std::vector<uint8_t>>`.
+
+```
+#include <stdint.h>
+#include <stdlib.h>
+
+#define P
+#define T uint8_t
+#include <vec.h>
+
+#define T vec_uint8_t
+#include <vec.h>
+
+int main(void)
+{
+    vec_vec_uint8_t a = vec_vec_uint8_t_init();
+    for(size_t i = 0; i < a.size; i++)
+    {
+        vec_uint8_t b = vec_uint8_t_init();
+        size_t size = rand() % 65536;
+        for(size_t j = 0; j < size; j++)
+            vec_uint8_t_push_back(&b, rand() % UINT8_MAX);
+        vec_vec_uint8_t_push_back(&a, b);
+    }
+    vec_vec_uint8_t b = vec_vec_uint8_t_copy(&a);
+    vec_vec_uint8_t_free(&a);
+    vec_vec_uint8_t_free(&b);
+}
+```
+```
+gcc main.c -I ctl
+```
+
+`#define P` is ommitted from the `vec_vec_uint8_t` templating; the `_free` and `_copy` are automatically assigned from the `vec_uint8_t` container.
