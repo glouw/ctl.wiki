@@ -252,3 +252,4 @@ int main(void)
 ```
 gcc main.c -I ctl
 ```
+Declarations for `entity_free` and `entity_copy` can replace their definitions, and the definitions can be placed elsewhere, preferably after main, or in another file, to ease template instantiation readability.
