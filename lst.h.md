@@ -168,13 +168,15 @@ int main(void)
     lst_int_free(&a);
 }
 ```
+```
+gcc main.c -I ctl
+```
 ## Example 2: Storing and Sorting 2D Game Entities
 
 Game engines specializing in large scale medieval combat benefit from using a `lst` when batch operations are consistently modifying elements in the middle of the list. For example, "dead" entities can be removed from the `lst` with a single `foreach` statement, where each removal is an O(1) operation:
 
 ```
 #include <stdio.h>
-#include <math.h>
 
 typedef struct
 {
@@ -226,6 +228,10 @@ int main(void)
     printf("size after: %d\n", a.size);
     lst_entity_free(&a);
 }
+```
+
+```
+gcc main.c -I ctl
 ```
 
 `#define P` is once again required since `lst` elements do not require freeing when `lst_entity_free` is called.
