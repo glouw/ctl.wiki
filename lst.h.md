@@ -2,6 +2,8 @@
 #include <lst.h>
 ```
 
+The CTL `lst`, analogous to the STL `std::list`, is a container specializing in element pointer validity. A `lst` maybe used in place of a `vec` when _all_ elements are consistently accessed and modified in batch operations (eg. with foreach). While slower to iterate than the [<vec.h> template](https://github.com/glouw/ctl/wiki/vec.h), pointers to list element remain valid as the list both grows in size, and sorted.
+
 ```
 typedef struct B
 {
@@ -128,4 +130,36 @@ JOIN(A, unique)(A* self, int _equal(T*, T*))
 
 static inline B*
 JOIN(A, find)(A* self, T key, int _equal(T*, T*))
+```
+
+## Example 1: Storing, Sorting, and Summing Random Integers
+
+```
+#include <stdio.h>
+
+#define P
+#define T int
+#include <lst.h>
+
+int compare(int* a, int* b)
+{
+    return *b < *a;
+}
+
+int main(void)
+{
+    lst_int a = lst_int_init();
+    for(int i = 0; i < 32; i++)
+        lst_int_push_back(&a, rand() % 1024);
+    lst_int_sort(&a, compare);
+    int sum = 0;
+    int index = 0;
+    foreach(lst_int, &a, it, 
+        printf("%2d: %4d\n", index, *it.ref);
+        sum += *it.ref;
+        index += 1;
+    )   
+    printf("%d\n", sum);
+    lst_int_free(&a);
+}
 ```
