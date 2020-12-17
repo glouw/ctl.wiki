@@ -1,10 +1,10 @@
-```
+```C
 #include <lst.h>
 ```
 
 The CTL `lst`, analogous to the STL `std::list`, is a container specializing in element pointer validity. A `lst` may be used in place of a `vec` when _all_ elements are consistently accessed and modified in batch operations (eg. with `foreach`). While slower to iterate than the [<vec.h> template](https://github.com/glouw/ctl/wiki/vec.h), pointers to list element remain valid as the list both grows in size, and when the list is sorted.
 
-```
+```C
 typedef struct B
 {
     struct B* prev;
@@ -36,100 +36,100 @@ typedef struct I
 I;
 
 static inline A
-JOIN(A, init)(void)
+JOIN(A, init)(void);
 
 static inline B*
-JOIN(B, init)(T value)
+JOIN(B, init)(T value);
     
 static inline int
-JOIN(A, empty)(A* self)
+JOIN(A, empty)(A* self);
 
 static inline T*
-JOIN(A, front)(A* self)
+JOIN(A, front)(A* self);
 
 static inline T*
-JOIN(A, back)(A* self)
+JOIN(A, back)(A* self);
 
 static inline B*
-JOIN(A, begin)(A* self)
+JOIN(A, begin)(A* self);
 
 static inline B*
-JOIN(A, end)(A* self)
+JOIN(A, end)(A* self);
 
 static inline void
-JOIN(A, disconnect)(A* self, B* node)
+JOIN(A, disconnect)(A* self, B* node);
 
 static inline void
-JOIN(A, connect)(A* self, B* position, B* node, int before)
+JOIN(A, connect)(A* self, B* position, B* node, int before);
 
 static inline void
-JOIN(A, push_back)(A* self, T value)
+JOIN(A, push_back)(A* self, T value);
 
 static inline void
-JOIN(A, push_front)(A* self, T value)
+JOIN(A, push_front)(A* self, T value);
 
 static inline void
-JOIN(A, transfer)(A* self, A* other, B* position, B* node, int before)
+JOIN(A, transfer)(A* self, A* other, B* position, B* node, int before);
 
 static inline void
-JOIN(A, erase)(A* self, B* node)
+JOIN(A, erase)(A* self, B* node);
 
 static inline void
-JOIN(A, pop_back)(A* self)
+JOIN(A, pop_back)(A* self);
 
 static inline void
-JOIN(A, pop_front)(A* self)
+JOIN(A, pop_front)(A* self);
 
 static inline void
-JOIN(A, insert)(A* self, B* position, T value)
+JOIN(A, insert)(A* self, B* position, T value);
 
 static inline void
-JOIN(A, clear)(A* self)
+JOIN(A, clear)(A* self);
 
 static inline void
-JOIN(A, free)(A* self)
+JOIN(A, free)(A* self);
 
 static inline void
-JOIN(A, resize)(A* self, size_t size, T value)
+JOIN(A, resize)(A* self, size_t size, T value);
 
 static inline void
-JOIN(A, swap)(A* self, A* other)
+JOIN(A, swap)(A* self, A* other);
 
 static inline A
-JOIN(A, copy)(A* self)
+JOIN(A, copy)(A* self);
 
 static inline void
-JOIN(I, step)(I* self)
+JOIN(I, step)(I* self);
 
 static inline I
-JOIN(I, each)(A* a)
+JOIN(I, each)(A* a);
 
 static inline void
-JOIN(A, assign)(A* self, size_t size, T value)
+JOIN(A, assign)(A* self, size_t size, T value);
 
 static inline void
-JOIN(A, reverse)(A* self)
+JOIN(A, reverse)(A* self);
 
 static inline size_t
-JOIN(A, remove_if)(A* self, int _equal(T*))
+JOIN(A, remove_if)(A* self, int _equal(T*));
 
 static inline void
-JOIN(A, splice)(A* self, B* position, A* other)
+JOIN(A, splice)(A* self, B* position, A* other);
 
 static inline void
-JOIN(A, merge)(A* self, A* other, int _compare(T*, T*))
+JOIN(A, merge)(A* self, A* other, int _compare(T*, T*));
 
 static inline int
-JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
+JOIN(A, equal)(A* self, A* other, int _equal(T*, T*));
 
 static inline void
-JOIN(A, sort)(A* self, int _compare(T*, T*))
+JOIN(A, sort)(A* self, int _compare(T*, T*));
 
 static inline void
-JOIN(A, unique)(A* self, int _equal(T*, T*))
+JOIN(A, unique)(A* self, int _equal(T*, T*));
 
 static inline B*
-JOIN(A, find)(A* self, T key, int _equal(T*, T*))
+JOIN(A, find)(A* self, T key, int _equal(T*, T*));
 ```
 
 ## Example 1: Storing, Sorting, and Summing Random Integers
@@ -139,7 +139,7 @@ per element access is not possible.
 
 Like the `vec` example, `#define P` indicates no further freeing is required per `lst` element.
 
-```
+```C
 #include <stdio.h>
 
 #define P
@@ -175,7 +175,7 @@ gcc main.c -I ctl
 
 Game engines specializing in large scale medieval combat benefit from using a `lst` when batch operations are consistently modifying elements in the middle of the list. For example, "dead" entities can be removed from the `lst` with a single `foreach` statement, where each removal is an O(1) operation:
 
-```
+```C
 #include <stdio.h>
 
 typedef struct
