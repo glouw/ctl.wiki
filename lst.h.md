@@ -227,8 +227,12 @@ int main(void)
             32.0f * rand() / RAND_MAX,
             32.0f * rand() / RAND_MAX,
         };  
-        entity e = { 
-            str_init("blue slime"), p, rand() % 10, rand() % 10, rand() % 10 // D10 Dice.
+        entity e = {
+            str_init("blue slime"),
+            p,
+            rand() % 10, 
+            rand() % 10,
+            rand() % 10,
         };  
         lst_entity_push_back(&a, e); 
     }   
