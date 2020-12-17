@@ -134,6 +134,9 @@ JOIN(A, find)(A* self, T key, int _equal(T*, T*))
 
 ## Example 1: Storing, Sorting, and Summing Random Integers
 
+Similar to Example 1 of the `vec` tutorial, occurrences of `vec` have been swapped for `lst`. The same structure holds, except that
+per element access is not possible.
+
 ```
 #include <stdio.h>
 
@@ -154,12 +157,71 @@ int main(void)
     lst_int_sort(&a, compare);
     int sum = 0;
     int index = 0;
-    foreach(lst_int, &a, it, 
+    foreach(lst_int, &a, it,
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
-    )   
+    )
     printf("%d\n", sum);
     lst_int_free(&a);
+}
+```
+Example 2: Storing and Sorting 2D Game Entities
+
+Game engines specializing in large scale medieval combat benefit from using a `lst` when batch operations are consistently modifying elements in the middle of the list. For example, "dead" entities can be removed from the `lst` with a single `foreach` statement, where each removal is an O(1) operation:
+
+```
+#include <stdio.h>
+#include <math.h>
+
+typedef struct
+{
+    float x;
+    float y;
+}
+point;
+
+typedef struct
+{
+    point p;
+    float health;
+    float attack;
+    float defense;
+}
+entity;
+
+#define P
+#define T entity
+#include <lst.h>
+
+int is_dead(entity* e)
+{
+    return e->health < 2.0f;
+}
+
+int main(void)
+{
+    lst_entity a = lst_entity_init();
+    for(int i = 0; i < 64; i++)
+    {   
+        point p = { 
+            32.0f * rand() / RAND_MAX,
+            32.0f * rand() / RAND_MAX,
+        };  
+        entity e = { 
+            p, rand() % 10, rand() % 10, rand() % 10 // D10 Dice.
+        };  
+        lst_entity_push_back(&a, e); 
+    }   
+    size_t before = a.size;
+    lst_entity_remove_if(&a, is_dead);
+    foreach(lst_entity, &a, it, 
+        entity* e = it.ref;
+        printf("{%5.2f %5.2f} %5.2f %5.2f %5.2f\n",
+                e->p.x, e->p.y, e->health, e->attack, e->defense);
+    );  
+    printf("size before: %d\n", before);
+    printf("size after: %d\n", a.size);
+    lst_entity_free(&a);
 }
 ```
