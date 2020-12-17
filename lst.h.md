@@ -252,5 +252,3 @@ int main(void)
 ```
 gcc main.c -I ctl
 ```
-
-`#define P` is once again required since `lst` elements do not require freeing when `lst_entity_free` is called.
