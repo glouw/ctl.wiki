@@ -252,4 +252,39 @@ int main(void)
 ```
 gcc main.c -I ctl
 ```
-Declarations for `entity_free` and `entity_copy` can replace their definitions, and the definitions can be placed elsewhere, preferably after main, or in another file, to ease template instantiation readability.
+Declarations for `entity_free` and `entity_copy` can replace their definitions, and the definitions can be placed elsewhere, preferably after main, or in another file, to ease template instantiation readability:
+
+```
+void
+entity_free(entity*);
+
+entity
+entity_copy(entity*);
+
+#define T entity
+#include <lst.h>
+
+int is_dead(entity* e)
+{
+    return e->health < 2.0f;
+}
+
+int main(void)
+{
+    ...
+}
+
+void
+entity_free(entity* e)
+{
+    str_free(&e->name);
+}
+
+entity
+entity_copy(entity* e)
+{
+    entity other = *e; 
+    other.name = str_copy(&e->name);
+    return other;
+}
+```
