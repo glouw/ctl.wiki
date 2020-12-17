@@ -51,16 +51,10 @@ static inline void
 JOIN(A, pop_back)(A* self)
 
 static inline void
-JOIN(A, wipe)(A* self, size_t n)
-
-static inline void
 JOIN(A, clear)(A* self);
 
 static inline void
 JOIN(A, free)(A* self)
-
-static inline void
-JOIN(A, fit)(A* self, size_t capacity)
 
 static inline void
 JOIN(A, reserve)(A* self, const size_t capacity)
