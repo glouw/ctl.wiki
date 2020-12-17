@@ -177,6 +177,7 @@ Game engines specializing in large scale medieval combat benefit from using a `l
 
 ```C
 #include <stdio.h>
+#include <str.h>
 
 typedef struct
 {
@@ -187,6 +188,7 @@ point;
 
 typedef struct
 {
+    str name;
     point p;
     float health;
     float attack;
@@ -194,7 +196,20 @@ typedef struct
 }
 entity;
 
-#define P
+void
+entity_free(entity* e)
+{
+    str_free(&e->name);
+}
+
+entity
+entity_copy(entity* e)
+{
+    entity other = *e; 
+    other.name = str_copy(&e->name);
+    return other;
+}
+
 #define T entity
 #include <lst.h>
 
@@ -213,7 +228,7 @@ int main(void)
             32.0f * rand() / RAND_MAX,
         };  
         entity e = { 
-            p, rand() % 10, rand() % 10, rand() % 10 // D10 Dice.
+            str_init("blue slime"), p, rand() % 10, rand() % 10, rand() % 10 // D10 Dice.
         };  
         lst_entity_push_back(&a, e); 
     }   
@@ -221,11 +236,11 @@ int main(void)
     lst_entity_remove_if(&a, is_dead);
     foreach(lst_entity, &a, it, 
         entity* e = it.ref;
-        printf("{%5.2f %5.2f} %5.2f %5.2f %5.2f\n",
-                e->p.x, e->p.y, e->health, e->attack, e->defense);
+        printf("%s : {%5.2f %5.2f} %5.2f %5.2f %5.2f\n",
+                str_c_str(&e->name), e->p.x, e->p.y, e->health, e->attack, e->defense);
     );  
-    printf("size before: %d\n", before);
-    printf("size after: %d\n", a.size);
+    printf("size before: %lu\n", before);
+    printf("size after: %lu\n", a.size);
     lst_entity_free(&a);
 }
 ```
