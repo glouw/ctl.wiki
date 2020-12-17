@@ -135,7 +135,7 @@ int main(void)
     vec_int_sort(&a, compare);
     int sum = 0;
     int index = 0;
-    foreach(vec_int, &a, it, 
+    foreach(vec_int, &a, it,
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
