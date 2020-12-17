@@ -32,9 +32,7 @@ typedef struct I
     int done;
 }
 I;
-```
 
-```
 static inline A
 JOIN(A, init)(void)
 
