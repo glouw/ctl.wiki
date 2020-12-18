@@ -161,7 +161,17 @@ int main(void)
 }
 ```
 
-As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed.
+As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed. A `deq` offers O(1) access time to any element within a `deq`, given access is performed with `_at`. The `foreach` statement above can be replaced with a conventional `for` loop:
+
+```
+    int sum = 0;
+    for(size_t i = 0; i < a.size; i++)
+    {
+        int* ref = deq_int_at(&a, i);
+        printf("%d\n", *ref);
+        sum += *ref;
+    }
+```
 
 ## Example 2: Queueing and inspecting strings
 
@@ -202,5 +212,4 @@ int main(void)
 }
 ```
 
-The `deq_str` container omits the `#define P` directive, and inherits `_copy` and `_free` from the
-`str` type provided by the `#include <str.h>` line. At time of freeing, each `str` element of the `deq` is correctly freed.
+The `deq_str` container omits the `#define P` directive, and inherits `_copy` and `_free` from the `str` type provided by the `#include <str.h>` line. At time of freeing, each `str` element of the `deq` is correctly freed.
