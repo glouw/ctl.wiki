@@ -175,7 +175,7 @@ As per usual, `#define P` states no per-element cleanup is necessary once the `d
 
 ## Example 2: Queueing and inspecting strings
 
-The `deq` container serves as an ideal double ended queue. By enqueing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within in O(1) time.
+The `deq` container serves as an ideal double ended queue. By enqueing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within O(1) time.
 
 ```C
 #include <stdlib.h>
