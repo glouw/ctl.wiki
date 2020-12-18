@@ -2,12 +2,7 @@
 #include <deq.h>
 ```
 
-The CTL `deq`, analagous to the STL `std::<deque>`, is a container specializing in paged allocations.
-A `deq` can be used in place of a `vec` when push_front / pop_front is desired, or, when the collection of
-elements is large enough to warrant copy free reallocation as the container grows. The performance of
-a `deq` is similar to that of a `vec`, but does not guarantee a contiguous array of elements like that
-of a `vec`. Pointers to element within a `deq` are valid as the `deq` grows with push_back, pop_back, push_front,
-and pop_front, but invalidated when an element is inserted or erased from the middle of a `deq`.
+The CTL `deq`, analagous to the STL `std::<deque>`, is a container specializing in paged allocations. A `deq` can be used in place of a `vec` when `push_front` and `pop_front` is desired, or, when the collection of elements is large enough to warrant copy free reallocation as the container grows. The performance of a `deq` is similar to that of a `vec`, but does not guarantee a contiguous array of elements like that of a `vec`. Pointers to element within a `deq` are valid as the `deq` grows with `push_back`, `pop_back`, `push_front`, and `pop_front`, but invalidated when an element is inserted or erased from the middle of a `deq`.
 
 ```C
 typedef struct B
@@ -135,8 +130,7 @@ JOIN(A, find)(A* self, T key, int _equal(T*, T*));
 
 ## Example 1: Storing, Sorting, and Summing Integers
 
-A `deq` can inserted elements at the back of the container, like `vec`,
-but also supports fast element insertion at the front of the container:
+A `deq` can inserted elements at the back of the container, like `vec`, but also supports fast element insertion at the front of the container:
 
 ```
 #include <stdlib.h>
@@ -167,14 +161,11 @@ int main(void)
 }
 ```
 
-As per usual, `#define P` states no per-element cleanup is necessary once the
-`deq` is freed.
+As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed.
 
 ## Example 2: Queueing and inspecting strings
 
-The `deq` container serves as an ideal double ended queue. By enqueing random IP addresses
-to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted,
-all within in O(1) time.
+The `deq` container serves as an ideal double ended queue. By enqueing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within in O(1) time.
 
 ```C
 #include <stdlib.h>
@@ -212,5 +203,4 @@ int main(void)
 ```
 
 The `deq_str` container omits the `#define P` directive, and inherits `_copy` and `_free` from the
-`str` type provided by the `#include <str.h>` line. At time of freeing, each `str` element of the `deq`
-is correctly freed.
+`str` type provided by the `#include <str.h>` line. At time of freeing, each `str` element of the `deq` is correctly freed.
