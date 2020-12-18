@@ -2,7 +2,7 @@
 #include <deq.h>
 ```
 
-The CTL `deq`, analagous to the STL `std::<deque>`, is a container specializing in paged allocations. A `deq` can be used in place of a `vec` when `push_front` and `pop_front` is desired, or when the collection of elements is large enough to warrant copy free reallocation, or when a successful allocation requires a hard guarantee. The performance of a `deq` is similar to that of a `vec` with O(1) access time to elements within the `deq`, but does not guarantee a contiguous array of elements like that of a `vec`. Pointers to element within a `deq` are valid as the `deq` grows with `push_back`, `pop_back`, `push_front`, and `pop_front`, but invalidated when an element is inserted or erased from the middle of a `deq`.
+The CTL `deq`, analagous to the STL `std::<deque>`, is a container specializing in paged allocations. A `deq` can be used in place of a `vec` when `push_front` and `pop_front` is desired, or when the collection of elements is large enough to warrant copy free reallocation, or when a successful allocation requires a hard guarantee. The performance of a `deq` is similar to that of a `vec` with O(1) access time to elements within the `deq`, but does not guarantee a contiguous array of elements like that of a `vec`. Pointers to elements within a `deq` are valid as the `deq` grows with `push_back` and `push_front`, but invalidated when an element is inserted or erased from the middle of a `deq`.
 
 ```C
 typedef struct B
