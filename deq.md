@@ -187,7 +187,7 @@ int main(void)
         for(size_t j = 0; j < max; j++)
         {
             char sub[16];
-            sprintf(sub, "%d", rand() % UINT8_MAX);
+            sprintf(sub, "%03d", rand() % UINT8_MAX);
             str_append(&ip, sub);
             if(j != max - 1)
                 str_append(&ip, ".");
