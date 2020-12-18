@@ -2,7 +2,7 @@
 #include <deq.h>
 ```
 
-The CTL `deq`, analagous to the STL `std::<deque>`, is a container specializing in paged allocations. A `deq` can be used in place of a `vec` when `push_front` and `pop_front` is desired, or when the collection of elements is large enough to warrant copy free reallocation, or when a successful allocation requires a hard guarantee. The performance of a `deq` is similar to that of a `vec` with O(1) access time to elements within the `deq`, but does not guarantee a contiguous array of elements like that of a `vec`. Pointers to elements within a `deq` are valid as the `deq` grows with `push_back` and `push_front`, but invalidated when an element is inserted or erased from the middle of a `deq`.
+The CTL `deq`, analogous to the STL `std::<deque>`, is a container specializing in paged allocations. A `deq` can be used in place of a `vec` when `push_front` and `pop_front` is desired, or when the collection of elements is large enough to warrant copy free reallocation, or when a successful allocation requires a hard guarantee. The performance of a `deq` is similar to that of a `vec` with O(1) access time to elements within the `deq`, but does not guarantee a contiguous array of elements like that of a `vec`. Pointers to elements within a `deq` are valid as the `deq` grows with `push_back` and `push_front`, but invalidated when an element is inserted or erased from the middle of a `deq`.
 
 ```C
 typedef struct B
@@ -173,9 +173,9 @@ As per usual, `#define P` states no per-element cleanup is necessary once the `d
     }
 ```
 
-## Example 2: Queueing and inspecting strings
+## Example 2: Queuing and inspecting strings
 
-The `deq` container serves as an ideal double ended queue. By enqueing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within O(1) time.
+The `deq` container serves as an ideal double ended queue. By enqueuing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within O(1) time.
 
 ```C
 #include <stdlib.h>
