@@ -132,7 +132,7 @@ JOIN(A, find)(A* self, T key, int _equal(T*, T*));
 
 A `deq` can inserted elements at the back of the container, like `vec`, but also supports fast element insertion at the front of the container:
 
-```
+```C
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -163,7 +163,7 @@ int main(void)
 
 As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed. A `deq` offers O(1) access time to any element within a `deq`, given access is performed with `_at`. The `foreach` statement above can be replaced with a conventional `for` loop:
 
-```
+```C
     int sum = 0;
     for(size_t i = 0; i < a.size; i++)
     {
