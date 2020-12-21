@@ -10,3 +10,4 @@ While pages can be used as references, the chronological reading order is as fol
 6. [que](https://github.com/glouw/ctl/wiki/que)
 7. [stk](https://github.com/glouw/ctl/wiki/stk)
 8. [pqu](https://github.com/glouw/ctl/wiki/pqu)
+9. [Iterator Validity](https://github.com/glouw/ctl/wiki/Iterator-Validity)
