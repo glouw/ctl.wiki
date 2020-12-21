@@ -190,7 +190,7 @@ int main(void)
         for(size_t i = 0; i < bytes - 1; i++)
             name[i] = 'a' + rand() % ('z' - 'a');
         name[bytes - 1] = '\0';
-        image im = (image) {
+        image im = {
             str_init(name),
             vec_uint8_t_init(),
         };
