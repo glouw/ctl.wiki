@@ -134,3 +134,71 @@ int main(void)
     set_int_free(&a);
 }
 ```
+
+## Example 2: Creating a Database of Images
+Databases, often built upon key value pairs, may utilize a unique identifier such as a UUID, or simply even a name, to quickly retrieve or modify data (for instance, images or videos):
+
+```C
+#include <stdio.h>
+#include <stdint.h>
+
+#include <str.h>
+
+#define P
+#define T uint8_t
+#include <vec.h>
+
+typedef struct
+{
+    str name;
+    vec_uint8_t data;
+}
+image;
+
+void
+image_free(image* im)
+{
+    str_free(&im->name);
+    vec_uint8_t_free(&im->data);
+}
+
+image
+image_copy(image* im)
+{
+    return (image) {
+        str_copy(&im->name),
+        vec_uint8_t_copy(&im->data),
+    };
+}
+
+#define T image
+#include <set.h>
+
+int
+key_compare(image* a, image* b)
+{
+    return str_key_compare(&a->name, &b->name);
+}
+
+int main(void)
+{
+    set_image a = set_image_init(key_compare);
+    for(int i = 0; i < 32; i++)
+    {
+        size_t bytes = 8;
+        char name[bytes];
+        for(size_t i = 0; i < bytes - 1; i++)
+            name[i] = 'a' + rand() % ('z' - 'a');
+        name[bytes - 1] = '\0';
+        image im = (image) {
+            str_init(name),
+            vec_uint8_t_init(),
+        };
+        vec_uint8_t_resize(&im.data, 512, 0);
+        set_image_insert(&a, im);
+    }
+    set_image b = set_image_copy(&a);
+    set_image_free(&a);
+    set_image_free(&b);
+}
+```
