@@ -1,4 +1,4 @@
-CTL passes all types `T` by value to various container functions. In terms of built-in types, this gives an easy to use syntax for modifying the container with a single line:
+CTL passes all types `T` by value to various container functions, giving an easy to use syntax for modifying a container with a single line:
 
 ```C
 {
@@ -6,7 +6,7 @@ CTL passes all types `T` by value to various container functions. In terms of bu
 }
 ```
 
-Of course, the following is valid:
+The following is valid:
 ```C
 {
     int value = 1;
@@ -14,7 +14,7 @@ Of course, the following is valid:
 }
 ```
 
-But in terms of types with memory ownership, functions "consume" (shallow copy) types with  ownership:
+But types with memory ownership, functions _consume_ (shallow copy) types with memory ownership:
 
 ```C
 typedef struct { int* x; } digit;
@@ -35,7 +35,7 @@ digit_init(int value)
 }
 ```
 
-With the above syntax - however _useful_ type `digit` may be - `digit d` is copied by value (shallow copied) and inserted as a new element into the `vec` container. A clumsy free on `d` after its `insertion` will cause a `heap use after free` runtime fault, or potentially a `double free` runtime fault. Like `vec_int_push_back(&a, 1);`, where the function call and type resides on the same line, the defensive stance to prevent `heap use after free` runtime faults, or double free runtime faults, is to conjoin the construction of the type with its container call, as below:
+`digit d` is copied by value (shallow copied) and inserted as a new element into the `vec` container. A free on `d` after its `insertion` will cause a `heap use after free` runtime fault, or potentially a `double free` runtime fault. Syntax `vec_int_push_back(&a, 1)`, where the function call and type resides on the same line, aids in preventing `heap use after free` runtime faults, or `double free` runtime faults with memory owner ship types, by conjoining the construction of the type with its container call, as below:
 
 ```C
 {
@@ -43,9 +43,7 @@ With the above syntax - however _useful_ type `digit` may be - `digit d` is copi
 }
 ```
 
-All CTL functions are marked as static inline, so given compilation with `gcc` is done with optimization settings `-O1` or higher, superfluous copies by value will largely be eliminated. 
-
-To summarize, as a rule of thumb, functions with type `T` _consume_ their type. Functions included, are, but not limited to: 
+All CTL functions are marked as static inline. Given compilation with `gcc` is done with optimization settings `-O1` or higher, superfluous copies by value will largely be eliminated. In summary, functions with type `T` (see below) _consume_ their type, and are best used with the single line syntax outlined above.
 
 ```C
 static inline void
