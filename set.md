@@ -2,7 +2,7 @@
 #include <set.h>
 ```
 
-The CTL `set`, analogous to the STL `std::set`, is a container specializing in unique key value pairs with `O(log2N)` lookup, insertion, and deletion times. The `set` is implemented as a red-black tree, and pointers to elements within a `set` remain valid as new elements are inserted and erased into and from a `set`. The `set` container also includes conventional mathematical functions, such as intersections and differences.
+The CTL `set`, analogous to the STL `std::set`, is a container specializing in unique key value pairs with `O(log2N)` lookup, insertion, and deletion times. The `set` template is implemented as a red-black tree, and pointers to elements within a `set` remain valid as new elements are inserted and erased into and from a `set`. The `set` template also includes conventional mathematical functions, such as intersection and difference functions.
 
 ```C
 typedef struct B
