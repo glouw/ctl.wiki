@@ -1,13 +1,13 @@
 CTL passes all types `T` by value to various container functions. In terms of built-in types, this gives an easy to use syntax for modifying the container with a single line:
 
-```
+```C
 {
     vec_int_push_back(&a, 1); 
 }
 ```
 
 Of course, the following is valid:
-```
+```C
 {
     int value = 1;
     vec_int_push_back(&a, value); 
@@ -37,8 +37,7 @@ digit_init(int value)
 
 With the above syntax - however _useful_ type `digit` may be - `digit d` is copied by value (shallow copied) and inserted as a new element into the `vec` container. A clumsy free on `d` after its `insertion` will cause a `heap use after free` runtime fault, or potentially a `double free` runtime fault. Like `vec_int_push_back(&a, 1);`, where the function call and type resides on the same line, the defensive stance to prevent `heap use after free` runtime faults, or double free runtime faults, is to conjoin the construction of the type with its container call, as below:
 
-...
-
+```C
 {
     vec_digit_push_back(&a, digit_init(42));
 }
