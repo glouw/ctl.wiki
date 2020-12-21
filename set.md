@@ -102,3 +102,35 @@ JOIN(A, difference)(A* a, A* b);
 static inline A
 JOIN(A, symmetric_difference)(A* a, A* b);
 ```
+
+Example 1: Storing and Summing a Sorted Set of Random Integers
+A `set` stores its elements in order by relation of a `key_compare` function. The `key_compare` function must return `-1` upon comparison is less, `+1` if comparison is greater, and `0` when equal.
+
+```C
+#include <stdio.h>
+
+#define P
+#define T int
+#include <set.h>
+
+int key_compare(int* a, int* b)
+{
+    return (*b == *a) ? 0 : (*b < *a) ? -1 : 1;
+}
+
+int main(void)
+{
+    set_int a = set_int_init(key_compare);
+    for(int i = 0; i < 32; i++)
+        set_int_insert(&a, rand() % 1024);
+    int sum = 0;
+    int index = 0;
+    foreach(set_int, &a, it, 
+        printf("%2d: %4d\n", index, *it.ref);
+        sum += *it.ref;
+        index += 1;
+    )   
+    printf("%d\n", sum);
+    set_int_free(&a);
+}
+```
