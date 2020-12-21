@@ -35,7 +35,7 @@ digit_init(int value)
 }
 ```
 
-`digit d` is copied by value (shallow copied) and inserted as a new element into the `vec` container. A free on `d` after its `insertion` will cause a `heap use after free` runtime fault, or potentially a `double free` runtime fault. Syntax `vec_int_push_back(&a, 1)`, where the function call and type resides on the same line, aids in preventing `heap use after free` runtime faults, or `double free` runtime faults with memory owner ship types, by conjoining the construction of the type with its container call, as below:
+`digit d` is copied by value (shallow copied) and inserted as a new element into the `vec` container. A free on `d` after its `insertion` will cause a `heap use after free` runtime fault, or potentially a `double free` runtime fault. Syntax `vec_int_push_back(&a, 1)`, where the function call and type resides on the same line, aids in preventing `heap use after free` runtime faults, or `double free` runtime faults with memory ownership types, by conjoining the construction of the type with its container call, as below:
 
 ```C
 {
