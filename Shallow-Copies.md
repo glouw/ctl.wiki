@@ -43,7 +43,7 @@ digit_init(int value)
 }
 ```
 
-All CTL functions are marked as static inline. Given compilation with `gcc` is done with optimization settings `-O1` or higher, superfluous copies by value will largely be eliminated. In summary, functions with type `T` (see below) _consume_ their type, and are best used with the single line syntax outlined above.
+All CTL functions are marked as `static inline`. Given `gcc` compiles with optimization settings `-O1` or higher, superfluous copies by value will largely be eliminated. In summary, functions with type `T` (see below) _consume_ their type, and are best used with the single line syntax outlined above:
 
 ```C
 static inline void
