@@ -104,7 +104,7 @@ JOIN(A, symmetric_difference)(A* a, A* b);
 ```
 
 ## Example 1: Storing and Summing a Sorted Set of Random Integers
-A `set` stores its elements in order by relation of a `key_compare` function. The `key_compare` function must return `-1` upon comparison is less, `+1` if comparison is greater, and `0` when equal.
+A `set` stores its elements in order by relation of a `key_compare` function. The `key_compare` function must return `-1` upon comparison if less, `1` if greater, and `0` if equal. Similar the `vec` example, a `set` is naturally always sorted, and therefor has no sort function.
 
 ```C
 #include <stdio.h>
