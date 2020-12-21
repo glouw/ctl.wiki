@@ -237,4 +237,4 @@ int main(void)
     set_charp_free(&a);
 }
 ```
-Once again, `#define P` defines no additional cleanup is required per element when the `charp` set is freed.
+Once again, `#define P` states no additional cleanup is required per element when the `charp` set is freed.
