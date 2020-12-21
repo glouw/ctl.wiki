@@ -202,3 +202,39 @@ int main(void)
     set_image_free(&b);
 }
 ```
+A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime.
+
+As an aside, sets of pointer types (eg. `char*`) are possible, given the pointer type is a `typedef`:
+
+```C
+#include <stdio.h>
+#include <string.h>
+
+typedef char* charp;
+#define P
+#define T charp
+#include <set.h>
+
+int
+key_compare(charp* a, charp* b)
+{
+    return strcmp(*a, *b);
+}
+
+int main(void)
+{
+    set_charp a = set_charp_init(key_compare);
+    set_charp_insert(&a, "the");
+    set_charp_insert(&a, "quick");
+    set_charp_insert(&a, "brown");
+    set_charp_insert(&a, "fox");
+    set_charp_insert(&a, "jumps");
+    set_charp_insert(&a, "over");
+    set_charp_insert(&a, "the");
+    set_charp_insert(&a, "lazy");
+    set_charp_insert(&a, "dog");
+    foreach(set_charp, &a, it, puts(*it.ref);)
+    set_charp_free(&a);
+}
+```
+Once again, `#define P` defines no additional cleanup is required per element when the `charp` set is freed.
