@@ -11,3 +11,4 @@ While pages can be used as references, the chronological reading order follows:
 7. [stk](https://github.com/glouw/ctl/wiki/stk)
 8. [pqu](https://github.com/glouw/ctl/wiki/pqu)
 9. [Iterator Validity](https://github.com/glouw/ctl/wiki/Iterator-Validity)
+10. [Shallow Copies](https://github.com/glouw/ctl/wiki/Shallow-Copies)
