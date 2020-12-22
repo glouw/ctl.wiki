@@ -4,7 +4,7 @@
 
 The CTL `str`, analogous to the STL `std::string`, is a extension of `vec` of type `T` `char`. The implementation extends that of `vec`, and such inherits the functions defined in `vec`, with the key difference being that all instantiations of `vec_char` are replaced with `str`. The implementation in `str.h` is defined as:
 
-```
+```C
 #define vec_char str
 #define P
 #define T char
