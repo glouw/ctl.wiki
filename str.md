@@ -3,7 +3,7 @@
 ```
 
 The CTL `str`, analagous to the STL `std::string`, is a extension of `vec` of type `T` `char`.
-Strings ease the end user complexity of C-style strings (char*). All string
+Strings ease the end user complexity of C-style strings (`char*`). All string
 functions utilize a C-style string as their second argument for general ease of use.
 
 The `str` type is null terminated under all circumstances, but, like a conventional `vec`,
