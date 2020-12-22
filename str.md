@@ -2,7 +2,15 @@
 #include <str.h>
 ```
 
-The CTL `str`, analagous to the STL `std::string`, is a extension of `vec` of type `T` `char`.
+The CTL `str`, analogous to the STL `std::string`, is a extension of `vec` of type `T` `char`. The implementation extends that of `vec`, and such inherits the functions defined in `vec`, with the key difference being that all instantiations of `vec_char` are replaced with `str`. The implementation in `str.h` is defined as:
+
+```
+#define vec_char str
+#define P
+#define T char
+#include <vec.h>
+```
+
 Strings ease the end user complexity of C-style strings (`char*`). All string
 functions utilize a C-style string as their second argument for general ease of use.
 
