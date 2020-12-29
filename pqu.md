@@ -3,8 +3,8 @@
 ```
 
 The CTL `pqu`, analogous to the STL `std::priority_queue`, is a
-container specializing in prioritized queue operations. A pqu can be
-seen as a simplified `vec`, and therefor maintains all pointer validity
+container specializing in prioritized queue operations. A `pqu` can be
+seen as a simplified but extended `vec`, and therefor maintains all pointer validity
 and memory contiguousness properties of a `vec`.
 
 
