@@ -3,7 +3,7 @@
 ```
 
 The CTL `que`, analogous to the STL `std::queue`, is a container
-specializing in `O(1)` push and pop operations. A `que` can be seen
+specializing in `O(1)` push (back) and pop (front) operations. A `que` can be seen
 as a simplified `deq`, and therefor maintains all pointer validity and memory
 contiguousness properties of a `deq`.
 
