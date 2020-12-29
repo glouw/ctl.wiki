@@ -3,9 +3,9 @@ The CTL `que`, analogous to the STL `std::queue`, is a container
 specializing in `O(1)` push and pop operations. A `que` can be seen
 as a simplified `deq`, and therefor maintains all pointer validity and memory
 contiguousness properties of a `deq`.
-
 ```
 
+```C
 typedef struct A
 {
     void (*free)(T*);
@@ -47,6 +47,7 @@ JOIN(A, copy)(A* self)
 
 static inline int
 JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
+```
 
 # Example: Storing and Summing Integers
 
