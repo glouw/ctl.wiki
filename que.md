@@ -21,34 +21,34 @@ typedef struct A
 A;
 
 static inline int
-JOIN(A, empty)(A* self)
+JOIN(A, empty)(A* self);
 
 static inline A
-JOIN(A, init)(void)
+JOIN(A, init)(void);
 
 static inline T*
-JOIN(A, back)(A* self)
+JOIN(A, back)(A* self);
 
 static inline T*
-JOIN(A, front)(A* self)
+JOIN(A, front)(A* self);
 
 static inline void
-JOIN(A, pop)(A* self)
+JOIN(A, pop)(A* self);
 
 static inline void
-JOIN(A, push)(A* self, T value)
+JOIN(A, push)(A* self, T value);
 
 static inline void
-JOIN(A, clear)(A* self)
+JOIN(A, clear)(A* self);
 
 static inline void
-JOIN(A, free)(A* self)
+JOIN(A, free)(A* self);
 
 static inline A
-JOIN(A, copy)(A* self)
+JOIN(A, copy)(A* self);
 
 static inline int
-JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
+JOIN(A, equal)(A* self, A* other, int _equal(T*, T*));
 ```
 
 ## Example: Storing and Summing Integers
