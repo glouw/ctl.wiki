@@ -274,8 +274,7 @@ image image_copy(image* self)
 }
 ```
 
-In this example, `#define P` is omitted, and `image_free` and `image_copy` are made available to the template. The `_copy` function must match format `T T_copy(T*)` where `T` is `image` in this case. The free function must match `void T_free(T*).` Within `main`, a large collection of images are "read" (by read, they are randomly generated with noise for the purpose of this example). They are then copied from the `vec a` to `vec b` and then both vectors are freed. To ensure no double frees occur, and that all memory is freed, compile with address sanitizers enabled:
-
+In this example, `#define P` is omitted, and `image_free` and `image_copy` are made available to the template. The `_copy` function must match format `T T_copy(T*)` where `T` is `image` in this case. The free function must match `void T_free(T*).` Within `main`, a large collection of images are randomly generated. To exemplify a container copy, each element of `vec a` is copied and inserted into `vec b`. Compiling with address sanitizers enabled, all heap elements are provably freed at the time of program exit:
 ```
 gcc -fsanitize=address -fsanitize=undefined main.c -I ctl
 ```
