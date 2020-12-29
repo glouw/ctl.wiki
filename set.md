@@ -202,9 +202,16 @@ int main(void)
     set_image_free(&b);
 }
 ```
-A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime.
+A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime. Finding items within a set requires only specifying the comparison value:
 
-As an aside, sets of pointer types (eg. `char*`) are possible, given the pointer type is a `typedef`:
+```C
+image im;
+im.name = str_init("abc");
+image* found = &set_image_find(&b, im)->key;
+str_free(&im.name);
+```
+
+The key must be manually freed. As an aside, sets of pointer types (eg. `char*`) are possible, given the pointer type is a `typedef`:
 
 ```C
 #include <stdio.h>
