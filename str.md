@@ -19,6 +19,87 @@ member `size` can be referenced to determine the number of characters within a s
 excluding the null termination byte.
 
 ```C
+static inline int
+str_empty(str* self);
+
+static inline char*
+str_at(str* self, size_t index);
+
+static inline char*
+str_front(str* self);
+
+static inline char*
+str_back(str* self);
+
+static inline char*
+str_begin(str* self);
+
+static inline char*
+str_end(str* self);
+
+static inline void
+str_set(str* self, size_t index, char value);
+
+static inline void
+str_pop_back(str* self);
+
+static inline void
+str_wipe(str* self, size_t n);
+
+static inline void
+str_clear(str* self);
+
+static inline void
+str_free(str* self);
+
+static inline void
+str_fit(str* self, size_t capacity);
+
+static inline void
+str_reserve(str* self, const size_t capacity);
+
+static inline void
+str_push_back(str* self, char value);
+
+static inline void
+str_resize(str* self, size_t size, char value);
+
+static inline void
+str_assign(str* self, size_t size, char value);
+
+static inline void
+str_shrink_to_fit(str* self);
+
+static inline char*
+str_data(str* self);
+
+static inline void
+str_insert(str* self, size_t index, char value);
+
+static inline void
+str_erase(str* self, size_t index);
+
+static inline void
+str_sort(str* self, int _compare(char*, char*));
+
+static inline str
+str_copy(str* self);
+
+static inline void
+str_swap(str* self, str* other);
+
+static inline void
+str_it_step(str_it* self);
+
+static inline str_it
+str_it_range(char* begin, char* end);
+
+static inline str_it
+str_it_each(str* a);
+
+static inline size_t
+str_remove_if(str* self, int (*_match)(char*));
+
 static inline str
 str_init(const char* c_str);
 
