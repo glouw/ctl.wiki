@@ -1,11 +1,13 @@
 ```C
+#include <stk.h>
+```
+
 The CTL `stk`, analogous to the STL `std::stack`, is a container
 specializing in `O(1)` push (back) and pop (back) operations. A `stk` can be seen
 as a simplified `deq`, and therefor maintains all pointer validity and memory
 contiguousness properties of a `deq`.
 
-```
-
+```C
 typedef struct A
 {
     void (*free)(T*);
@@ -44,8 +46,9 @@ JOIN(A, copy)(A* self);
 
 static inline int
 JOIN(A, equal)(A* self, A* other, int _equal(T*, T*));
+```
 
-# Example: Storing and Summing Integers
+## Example: Storing and Summing Integers
 
 ```C
 #include <stdlib.h>
