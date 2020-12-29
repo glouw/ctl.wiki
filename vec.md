@@ -211,7 +211,7 @@ Once again `#define P` is included to signal that no further cleanup is required
 
 ## Example 3: Storing and Freeing Types with Memory Ownership
 
-More complicated types in ownership of pointers acquired via `malloc` require `_free` and `_copy` declarations for that type. For instance, one may be in ownership of several images (stored as array of unsigned bytes - `uint8_t` - allocated originally with `malloc`) - so many images, in fact, that the quickest method of temporarily collecting the images into one cohesive unit for further processing would be to store said images into a `vec`:
+More complicated types in ownership of pointers acquired via `malloc` require `_free` and `_copy` declarations for that type. For instance, one may be in ownership of several raw images stored as array of unsigned bytes, each allocated originally with `malloc`.
 
 ```C
 #include <stdint.h>
