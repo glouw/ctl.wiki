@@ -161,7 +161,7 @@ int main(void)
 }
 ```
 
-As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed. A `deq` offers O(1) access time to any element within a `deq`, given access is performed with `_at`. The `foreach` statement above can be replaced with a conventional `for` loop:
+As per usual, `#define P` states no per-element cleanup is necessary once the `deq` is freed. A `deq` offers `O(1)` access time to any element within a `deq`, given access is performed with `_at`. The `foreach` statement above can be replaced with a conventional `for` loop:
 
 ```C
     int sum = 0;
@@ -175,7 +175,7 @@ As per usual, `#define P` states no per-element cleanup is necessary once the `d
 
 ## Example 2: Queuing and Inspecting Strings
 
-The `deq` container serves as an ideal double ended queue. By enqueuing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within O(1) time.
+The `deq` container serves as an ideal double ended queue. By enqueuing random IP addresses to the back of a `deq`, the front of the `deq` can be popped, inspected, and re-inserted, all within `O(1)` time.
 
 ```C
 #include <stdlib.h>
