@@ -202,7 +202,7 @@ int main(void)
     set_image_free(&b);
 }
 ```
-A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime. Finding items within a set requires only specifying the comparison value:
+A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime. Finding items within a `set` (the copy, set `b`, for instance) requires only specifying the comparison value:
 
 ```C
 image im;
