@@ -30,32 +30,39 @@ JOIN(A, pop)(A* self);
 ```C
 #include <stdio.h>
 
+typedef struct
+{
+    int value;
+    int priority;
+}
+elem;
+
 #define P
-#define T int
+#define T elem
 #include <pqu.h>
 
-int compare(int* a, int* b)
+int compare(elem* a, elem* b)
 {
-    return *b < *a;
+    return a->priority < b->priority;
 }
 
 int main(void)
 {
-    pqu_int a = pqu_int_init(compare);
+    pqu_elem a = pqu_elem_init(compare);
     for(int i = 0; i < 32; i++)
-        pqu_int_push(&a, rand() % 1024);
+        pqu_elem_push(&a, (elem) { rand() % 1024, rand() % 1024
     int sum = 0;
     int index = 0;
-    while(!pqu_int_empty(&a))
+    while(!pqu_elem_empty(&a))
     {
-        int* x = pqu_int_top(&a);
-        printf("%2d: %4d\n", index, *x);
-        sum += *x;
+        elem* e = pqu_elem_top(&a);
+        printf("%2d: %4d %4d\n", index, e->value, e->priority);
+        sum += e->value;
         index += 1;
-        pqu_int_pop(&a);
+        pqu_elem_pop(&a);
     }
     printf("%d\n", sum);
-    pqu_int_free(&a);
+    pqu_elem_free(&a);
 }
 ```
 
