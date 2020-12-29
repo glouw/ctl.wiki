@@ -51,7 +51,7 @@ static inline int
 JOIN(A, equal)(A* self, A* other, int _equal(T*, T*))
 ```
 
-# Example: Storing and Summing Integers
+## Example: Storing and Summing Integers
 
 ```C
 #include <stdlib.h>
