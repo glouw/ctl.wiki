@@ -79,5 +79,9 @@ int main(void)
 }
 ```
 
+```C
+gcc test.c -I ctl
+```
+
 Memory ownership rules apply when `#define P` is omitted - simply declare
 functions `T_free` and `T_copy`, as per usual, where `T` is the type `typedef`.
