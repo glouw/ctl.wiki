@@ -50,7 +50,7 @@ int main(void)
 {
     pqu_elem a = pqu_elem_init(compare);
     for(int i = 0; i < 32; i++)
-        pqu_elem_push(&a, (elem) { rand() % 1024, rand() % 1024
+        pqu_elem_push(&a, (elem) { rand() % 1024, rand() % 1024 });
     int sum = 0;
     int index = 0;
     while(!pqu_elem_empty(&a))
