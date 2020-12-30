@@ -159,11 +159,12 @@ int main(void)
     lst_int_sort(&a, compare);
     int sum = 0;
     int index = 0;
-    foreach(lst_int, &a, it,
+    foreach(lst_int, &a, it)
+    {
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
-    )
+    }
     printf("%d\n", sum);
     lst_int_free(&a);
 }
