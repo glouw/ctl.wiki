@@ -152,10 +152,11 @@ int main(void)
     }
     deq_int_sort(&a, compare);
     int sum = 0;
-    foreach(deq_int, &a, it,
+    foreach(deq_int, &a, it)
+    {
         printf("%d\n", *it.ref);
         sum += *it.ref;
-    )
+    }
     printf("sum: %d\n", sum);
     deq_int_free(&a);
 }
