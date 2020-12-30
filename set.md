@@ -125,7 +125,8 @@ int main(void)
         set_int_insert(&a, rand() % 1024);
     int sum = 0;
     int index = 0;
-    foreach(set_int, &a, it, 
+    foreach(set_int, &a, it)
+    {
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
@@ -240,7 +241,8 @@ int main(void)
     set_charp_insert(&a, "the");
     set_charp_insert(&a, "lazy");
     set_charp_insert(&a, "dog");
-    foreach(set_charp, &a, it, puts(*it.ref);)
+    foreach(set_charp, &a, it)
+        puts(*it.ref);)
     set_charp_free(&a);
 }
 ```
