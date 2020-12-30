@@ -135,11 +135,12 @@ int main(void)
     vec_int_sort(&a, compare);
     int sum = 0;
     int index = 0;
-    foreach(vec_int, &a, it,
+    foreach(vec_int, &a, it)
+    {
         printf("%2d: %4d\n", index, *it.ref);
         sum += *it.ref;
         index += 1;
-    )
+    }
     printf("%d\n", sum);
     vec_int_free(&a);
 }
@@ -149,15 +150,15 @@ int main(void)
 gcc main.c -I ctl
 ```
 
-Note that `foreach`, (a variadic macro) is used to loop through the contents of the `vec`. While slower than conventional `for` loops, iteration via `foreach` allows swapping the `vec` container with a `deq` or a `lst`. While container swapping is out of this tutorial's scope, faster vector iteration can be accomplished with a `for` loop: 
+Note that `foreach` is used to loop through the contents of the `vec`. While slower than conventional `for` loops, iteration via `foreach` allows swapping the `vec` container with a `deq` or a `lst`. While container swapping is out of this tutorial's scope, faster vector iteration can be accomplished with a `for` loop: 
 
 ```C
-    for(size_t i = 0; i < a.size; i++)
-    {
-        printf("%2d: %4d\n", index, a.value[i]);
-        sum += a.value[i];
-        index += 1;
-    }  
+for(size_t i = 0; i < a.size; i++)
+{
+    printf("%2d: %4d\n", index, a.value[i]);
+    sum += a.value[i];
+    index += 1;
+}  
 ```
 
 ## Example 2: Storing and Sorting the Magnitude of 3D Points
