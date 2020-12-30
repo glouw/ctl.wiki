@@ -242,7 +242,7 @@ int main(void)
     set_charp_insert(&a, "lazy");
     set_charp_insert(&a, "dog");
     foreach(set_charp, &a, it)
-        puts(*it.ref);)
+        puts(*it.ref);
     set_charp_free(&a);
 }
 ```
