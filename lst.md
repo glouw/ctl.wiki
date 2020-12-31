@@ -239,11 +239,12 @@ int main(void)
     }   
     size_t before = a.size;
     lst_entity_remove_if(&a, is_dead);
-    foreach(lst_entity, &a, it, 
+    foreach(lst_entity, &a, it)
+    {
         entity* e = it.ref;
         printf("%s : {%5.2f %5.2f} %5.2f %5.2f %5.2f\n",
                 str_c_str(&e->name), e->p.x, e->p.y, e->health, e->attack, e->defense);
-    );  
+    }  
     printf("size before: %lu\n", before);
     printf("size after: %lu\n", a.size);
     lst_entity_free(&a);
