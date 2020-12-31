@@ -212,7 +212,7 @@ image* found = &set_image_find(&b, im)->key;
 str_free(&im.name);
 ```
 
-The key must be manually freed. As an aside, sets of pointer types (eg. `char*`) are possible, given the pointer type is a `typedef`:
+The image `im` must be manually freed as it is not consumed by the container. As an aside, sets of pointer types (eg. `char*`) are possible, given the pointer type is a `typedef`:
 
 ```C
 #include <stdio.h>
