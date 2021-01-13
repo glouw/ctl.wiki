@@ -7,47 +7,6 @@ specializing in `O(1)` push (back) and pop (back) operations. A `stk` can be see
 as a simplified `deq`, and therefor maintains all pointer validity and memory
 contiguousness properties of a `deq`.
 
-```C
-typedef struct A
-{
-    void (*free)(T*);
-    T (*copy)(T*);
-    B** pages;
-    size_t mark_a;
-    size_t mark_b;
-    size_t capacity;
-    size_t size;
-}
-A;
-
-static inline int
-JOIN(A, empty)(A* self);
-
-static inline A
-JOIN(A, init)(void);
-
-static inline T*
-JOIN(A, top)(A* self);
-
-static inline void
-JOIN(A, pop)(A* self);
-
-static inline void
-JOIN(A, push)(A* self, T value);
-
-static inline void
-JOIN(A, clear)(A* self);
-
-static inline void
-JOIN(A, free)(A* self);
-
-static inline A
-JOIN(A, copy)(A* self);
-
-static inline int
-JOIN(A, equal)(A* self, A* other, int _equal(T*, T*));
-```
-
 ## Example: Storing and Summing Integers
 
 ```C
