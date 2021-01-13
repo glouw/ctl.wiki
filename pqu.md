@@ -7,24 +7,6 @@ container specializing in prioritized queue operations. A `pqu` can be
 seen as a simplified but extended `vec`, and therefor maintains all pointer validity
 and memory contiguousness properties of a `vec`.
 
-
-```C
-static inline A
-JOIN(A, init)(int _compare(T*, T*));
-
-static inline void
-JOIN(A, free)(A* self);
-
-static inline T*
-JOIN(A, front)(A* self);
-
-static inline void
-JOIN(A, push)(A* self, T value);
-
-static inline void
-JOIN(A, pop)(A* self);
-```
-
 ## Example: Highest Priority Queuing
 
 ```C
