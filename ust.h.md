@@ -1,4 +1,4 @@
-```
+```C
 #include <ust.h>
 ```
 
@@ -6,7 +6,7 @@ The CTL `ust`, analogous to the `std::unordered_set`, is a container specializin
 
 # Example: Hashing Strings
 
-```
+```C
 #include <stdio.h>
 #include <str.h>
 
@@ -62,6 +62,6 @@ main(void)
 }
 ```
 
-```
+```bash
 gcc test.c -I ctl
 ```
