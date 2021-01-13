@@ -4,7 +4,7 @@
 
 The CTL `ust`, analogous to the `std::unordered_set`, is a container specializing in fast `O(1)` ideal time key-value lookup, erase, and insert operations. The `ust` template is implemented as a contiguous resizable array of pointers to forward linked lists, and pointers to elements within an `ust` remain valid as new elements are inserted and deleted to and from an `ust`.  
 
-# Example: Hashing Strings
+## Example: Hashing Strings
 
 ```C
 #include <stdio.h>
