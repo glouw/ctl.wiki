@@ -2,7 +2,7 @@
 #include <ust.h>
 ```
 
-The CTL `ust`, analogous to the `std::unordered_set`, is a container specializing in fast `O(1)` ideal time key-value lookup, erase, and insert operations. The `ust` template is implemented as a contiguous resizable array of pointers to forward linked lists, and pointers to elements within an `ust` remain valid as new elements are inserted and deleted to and from an `ust`.
+The CTL `ust`, analogous to the `std::unordered_set`, is a container specializing in fast `O(1)` ideal time key-value lookup, erase, and insert operations. The `ust` template is implemented as a contiguous resizable array of pointers to forward linked lists nodes, and pointers to elements within an `ust` remain valid as new elements are inserted and deleted to and from an `ust`.
 
 An `ust` may be used in place of a `set` when a performance gain at the cost of memory consumption is required.
 
