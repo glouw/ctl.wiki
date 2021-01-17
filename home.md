@@ -14,4 +14,4 @@ While pages can be used as references, the chronological reading order follows:
 11. [Iterator Validity](https://github.com/glouw/ctl/wiki/Iterator-Validity)
 12. [Shallow Copies](https://github.com/glouw/ctl/wiki/Shallow-Copies)
 ![](https://raw.githubusercontent.com/glouw/ctl/master/images/tankguy.png)
-Thank you adamkulidjian.com/art.html for the CTL mascot.
+Thank you http://adamkulidjian.com/art.html for the CTL mascot.
