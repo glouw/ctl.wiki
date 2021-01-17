@@ -36,7 +36,9 @@ int main(void)
     set_int_free(&a);
 }
 ```
-
+```bash
+gcc -I ctl main.c
+```
 ## Example 2: Creating a Database of Images
 Databases, often built upon key value pairs, may utilize a unique identifier such as a UUID, or simply even a name, to quickly retrieve or modify data (for instance, images or videos):
 
@@ -104,6 +106,9 @@ int main(void)
     set_image_free(&b);
 }
 ```
+```bash
+gcc -I ctl main.c
+```
 A copy of `a`, named `b`, is copied, and then both `a` and `b` freed to exemplify no double-free errors are raised at runtime. Finding items within a `set` (the copy, set `b`, for instance) requires only specifying the comparison value:
 
 ```C
@@ -146,5 +151,8 @@ int main(void)
         puts(*it.ref);
     set_charp_free(&a);
 }
+```
+```bash
+gcc -I ctl main.c
 ```
 Once again, `#define P` states no additional cleanup is required per element when the `charp` set is freed.
