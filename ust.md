@@ -65,5 +65,5 @@ main(void)
 ```
 
 ```bash
-gcc test.c -I ctl
+gcc main.c -I ctl
 ```
