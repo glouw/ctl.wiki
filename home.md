@@ -15,3 +15,5 @@ While pages can be used as references, the chronological reading order follows:
 12. [Shallow Copies](https://github.com/glouw/ctl/wiki/Shallow-Copies)
 
 ![](https://raw.githubusercontent.com/glouw/ctl/master/images/tankguy.png)
+
+Thank you adamkulidjian.com/art.html for the CTL mascot.
