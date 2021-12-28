@@ -308,4 +308,4 @@ int main(void)
 gcc main.c -I ctl
 ```
 
-`#define P` is ommitted from the `vec_vec_uint8_t` templating; the `_free` and `_copy` are automatically assigned from the `vec_uint8_t` container.
+`#define P` is omitted from the `vec_vec_uint8_t` templating; the `_free` and `_copy` are automatically assigned from the `vec_uint8_t` container.
